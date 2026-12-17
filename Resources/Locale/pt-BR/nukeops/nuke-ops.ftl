@@ -1,0 +1,1 @@
+nuke-ops-no-more-threat-announcement = Com base nas varreduras dos nossos sensores de longo alcance, a ameaça nuclear está agora eliminada. A nave de emergência já foi chamado.
