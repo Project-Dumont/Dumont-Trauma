@@ -4,7 +4,7 @@
   id: Submarine
   mapName: 'Submarine'
   mapPath: /Maps/_Trauma/submarine.yml
-  minPlayers: 60
+  minPlayers: 40 # Dumont - was 60
   stations:
     Submarine:
       stationProto: StandardNanotrasenStation

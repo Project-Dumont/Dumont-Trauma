@@ -4,7 +4,7 @@
   id: Origin
   mapName: 'Origin'
   mapPath: /Maps/_Trauma/origin.yml
-  minPlayers: 50
+  minPlayers: 35 # Dumont - was 50
   stations:
     Origin:
       stationProto: StandardNanotrasenStation

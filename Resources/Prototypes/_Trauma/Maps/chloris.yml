@@ -4,7 +4,7 @@
   id: Chloris
   mapName: 'Chloris'
   mapPath: /Maps/_Trauma/chloris.yml
-  minPlayers: 80
+  minPlayers: 45 # Dumont - was 80
   stations:
     Chloris:
       stationProto: StandardNanotrasenStation

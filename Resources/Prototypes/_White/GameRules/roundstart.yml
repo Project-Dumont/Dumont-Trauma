@@ -24,7 +24,7 @@
   id: XenomorphsInfestationRoundstart
   components:
   - type: GameRule
-    minPlayers: 40
+    minPlayers: 30 # Dumont - was 40
   - type: AntagSelection
     antags:
     - !type:FixedAntagCount

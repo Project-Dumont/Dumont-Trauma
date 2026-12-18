@@ -4,7 +4,7 @@
   id: Serpentcrest
   mapName: 'Serpentcrest'
   mapPath: /Maps/_Trauma/serpentcrest.yml
-  minPlayers: 40
+  minPlayers: 30 # Dumont - was 40
   stations:
     Serpentcrest:
       stationProto: StandardNanotrasenStation
