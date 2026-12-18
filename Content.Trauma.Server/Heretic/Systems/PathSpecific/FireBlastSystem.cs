@@ -2,12 +2,10 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Religion;
-using Content.Medical.Common.Damage;
 using Content.Medical.Common.Targeting;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Stunnable;
 using Content.Shared.Atmos.Components;
-using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -35,7 +33,6 @@ public sealed partial class FireBlastSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private DamageableSystem _dmg = default!;
-    [Dependency] private BodySystem _body = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private ComplexJointVisualsSystem _joint = default!;
@@ -72,13 +69,7 @@ public sealed partial class FireBlastSystem : EntitySystem
                 },
             };
 
-            _dmg.ChangeDamage((uid, dmg),
-                damage * _body.GetVitalBodyPartRatio(uid),
-                true,
-                false,
-                targetPart: TargetBodyPart.All,
-                splitDamage: SplitDamageBehavior.SplitEnsureAll,
-                canMiss: false);
+            _dmg.ChangeDamage((uid, dmg), damage, interruptsDoAfters: false, targetPart: TargetBodyPart.Vital);
 
             var stamDmg = comp.Damage * comp.StaminaDamageMultiplier;
             _stam.TakeOvertimeStaminaDamage(uid, stamDmg);
@@ -121,21 +112,13 @@ public sealed partial class FireBlastSystem : EntitySystem
         {
             var uid = ent.Owner;
 
-            _flammable.AdjustFireStacks(uid,
-                origin.Comp.BonusFireStacks,
-                null,
-                true,
-                origin.Comp.FireProtectionPenetration);
-
             _stun.KnockdownOrStun(uid, origin.Comp.BonusKnockdownTime);
+            _dmg.ChangeDamage(uid, origin.Comp.FireBlastBonusDamage, targetPart: TargetBodyPart.Vital);
 
-            _dmg.TryChangeDamage(uid,
-                origin.Comp.FireBlastBonusDamage * _body.GetVitalBodyPartRatio(uid),
-                false,
-                false,
-                targetPart: TargetBodyPart.All,
-                splitDamage: SplitDamageBehavior.SplitEnsureAll,
-                canMiss: false);
+            if (!_flammableQuery.TryComp(uid, out var flam))
+                continue;
+
+            SetOnFire((uid, flam), origin.Comp.BonusFireStacks, origin.Comp.FireProtectionPenetration);
         }
     }
 
@@ -194,7 +177,7 @@ public sealed partial class FireBlastSystem : EntitySystem
         var (target, flam, _) = result.Value;
 
         var ev = new BeforeCastTouchSpellEvent(target);
-        RaiseLocalEvent(target, ev, true);
+        RaiseLocalEvent(target, ref ev, true);
 
         var antimagic = ev.Cancelled;
 
@@ -228,14 +211,9 @@ public sealed partial class FireBlastSystem : EntitySystem
         if (antimagic)
             return true;
 
-        _flammable.AdjustFireStacks(target, origin.Comp.FireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+        SetOnFire((target, flam!), origin.Comp.FireStacks, origin.Comp.FireProtectionPenetration);
 
-        _dmg.TryChangeDamage(target.Owner,
-            origin.Comp.FireBlastDamage * _body.GetVitalBodyPartRatio(target.Owner),
-            origin: origin,
-            targetPart: TargetBodyPart.All,
-            splitDamage: SplitDamageBehavior.SplitEnsureAll,
-            canMiss: false);
+        _dmg.ChangeDamage(target.Owner, origin.Comp.FireBlastDamage, origin: origin, targetPart: TargetBodyPart.Vital);
 
         return true;
     }
@@ -256,19 +234,16 @@ public sealed partial class FireBlastSystem : EntitySystem
 
         if (_flammableQuery.TryComp(otherEntity, out var flam))
         {
-            _flammable.AdjustFireStacks(otherEntity,
-                ent.Comp.CollisionFireStacks,
-                flam,
-                true,
-                ent.Comp.FireProtectionPenetration);
+            SetOnFire((otherEntity, flam), ent.Comp.CollisionFireStacks, ent.Comp.FireProtectionPenetration);
         }
 
-        _dmg.TryChangeDamage(otherEntity,
-            ent.Comp.FireBlastBeamCollideDamage * _body.GetVitalBodyPartRatio(otherEntity),
-            false,
-            false,
-            targetPart: TargetBodyPart.All,
-            splitDamage: SplitDamageBehavior.SplitEnsureAll,
-            canMiss: false);
+        _dmg.ChangeDamage(otherEntity, ent.Comp.FireBlastBeamCollideDamage, interruptsDoAfters: false, targetPart: TargetBodyPart.Vital);
+    }
+
+    private void SetOnFire(Entity<FlammableComponent> target, float fireStacks, float fireProtectionPenetration)
+    {
+        if (target.Comp.FireStacks < 0f)
+            _flammable.SetFireStacks(target, 0f, target.Comp, false, fireProtectionPenetration);
+        _flammable.AdjustFireStacks(target, fireStacks, target.Comp, true, fireProtectionPenetration);
     }
 }

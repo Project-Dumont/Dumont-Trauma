@@ -1,19 +1,30 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  abstract: true
   parent: BaseSkillChipPSON
+  id: BaseSkillChipPSONRemovable
+  name: PSON-Chip Removable
+  components:
+  - type: OrganChip
+    canRemove: true
+    canSelfRemove: false
+
+- type: entity
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipMagicalDampener
   name: PSON-Chip (Purge Magical Talent)
+  description: A sterilized microchip assembly that can directly interface with the brain. This one rewires the brain to remove taboo magical skill.
   components:
   - type: KnowledgeGrantOnWear
     skills:
       MagicalLiteracyKnowledge: -1000
-  - type: UnremoveableOrgan # Todo, make these work
 
 - type: entity
-  parent: BaseSkillChipPSON
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipCombatDampener
   name: PSON-Chip (Purge Combat Talent)
+  description: A sterilized microchip assembly that can directly interface with the brain. This one rewires the brain to remove all combat and martial skills.
   components:
   - type: KnowledgeGrantOnWear
     skills:
@@ -32,34 +43,19 @@
       KnowledgeWeaponsNonLethal: -1000
       KnowledgeWeaponsPolearm: -1000
       MeleeKnowledge: -1000
-  - type: UnremoveableOrgan
+      MartialArtCQC: -1000
+      MartialArtCQCChef: -1000
+      MartialArtCapoeira: -1000
+      MartialArtNinjutsu: -1000 # have fun getting it in a ninja
+      MartialArtSleepingCarp: -1000
 
-- type: entity # Todo, add drooling marking when this gets used on you
-  parent: BaseSkillChipPSON
+- type: entity # TODO: add drooling marking when this gets used on you
+  parent: SkillChipCombatDampener
   id: SkillChipMindPurge
   name: PSON-Chip (Purge Mind)
-  components:
-  - type: KnowledgeGrantOnWear
-    skills:
-      KnowledgeWeaponsHeavy: -1000
-      KnowledgeWeaponsLaser: -1000
-      ShootingKnowledge: -1000
-      KnowledgeWeaponsMining: -1000
-      KnowledgeWeaponsPistol: -1000
-      KnowledgeWeaponsRifle: -1000
-      KnowledgeWeaponsShotgun: -1000
-      KnowledgeWeaponsSniper: -1000
-      KnowledgeWeaponsShield: -1000
-      KnowledgeWeaponsBludgeon: -1000
-      KnowledgeWeaponsShortBlade: -1000
-      KnowledgeWeaponsLongBlade: -1000
-      KnowledgeWeaponsNonLethal: -1000
-      KnowledgeWeaponsPolearm: -1000
-      MeleeKnowledge: -1000
-  - type: UnremoveableOrgan
 
 - type: entity
-  parent: BaseSkillChipPSON
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipTiderDampener
   name: PSON-Chip (Neural Dampener)
   components:
@@ -67,4 +63,3 @@
     skills:
       MeleeKnowledge: -15
       ShootingKnowledge: -15
-  - type: UnremoveableOrgan

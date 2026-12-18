@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_lock.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - StewardsSecret
+    knowledge: StewardsSecret
   cost:
     KnowledgePoint: 0
   categories:
@@ -35,8 +34,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfLock
+    knowledge: GraspOfLock
   cost:
     KnowledgePoint: 0
   categories:
@@ -56,8 +54,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfLock
+    knowledge: MarkOfLock
   cost:
     KnowledgePoint: 0
   categories:
@@ -77,8 +74,7 @@
   icon: { sprite: Objects/Misc/id_cards.rsi, state: gold }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - KeyKeepersBurden
+    knowledge: KeyKeepersBurden
   cost:
     KnowledgePoint: 2
   categories:
@@ -92,35 +88,13 @@
     - Lock
 
 - type: listing
-  id: HereticLockPath5
-  name: knowledge-path-lock-s5-name
-  description: knowledge-path-lock-s5-desc
-  icon: { sprite: _Goobstation/Heretic/Entities/heretichandbook.rsi, state: icon }
-  raiseProductEventOnMind: true
-  productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ConciergesRite
-  cost:
-    KnowledgePoint: 2
-  categories:
-  - HereticPathLock
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:HereticPathCondition
-    stage: 4
-    whitelist:
-    - Lock
-
-- type: listing
   id: HereticLockArmor
   name: knowledge-path-lock-armor-name
   description: knowledge-path-lock-armor-desc
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/lock_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ArmorLock
+    knowledge: ArmorLock
   cost:
     KnowledgePoint: 1
   categories:
@@ -134,14 +108,33 @@
     - Lock
 
 - type: listing
+  id: HereticLockPath5
+  name: knowledge-path-lock-s5-name
+  description: knowledge-path-lock-s5-desc
+  icon: { sprite: _Goobstation/Heretic/Entities/serpentclave.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge: WrongKey
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathLock
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 4
+    whitelist:
+    - Lock
+
+- type: listing
   id: HereticLockPath6
   name: knowledge-path-lock-s6-name
   description: knowledge-path-lock-s6-desc
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: bulglar_finesse }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - BurglarsFinesse
+    knowledge: BurglarsFinesse
   cost:
     KnowledgePoint: 2
   categories:
@@ -161,8 +154,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_lock.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - OpeningBlade
+    knowledge: OpeningBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -179,11 +171,10 @@
   id: HereticLockPath8
   name: knowledge-path-lock-s8-name
   description: knowledge-path-lock-s8-desc
-  icon: { sprite: _Goobstation/Heretic/Entities/serpentclave.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/Entities/heretichandbook.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - WrongKey
+    knowledge: ConciergesRite
   cost:
     KnowledgePoint: 2
   categories:
@@ -203,8 +194,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: labyrinth }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionLock
+    knowledge: AscensionLock
   cost:
     KnowledgePoint: 2
   categories:
