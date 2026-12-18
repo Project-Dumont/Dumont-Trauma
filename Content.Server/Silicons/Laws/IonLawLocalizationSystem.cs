@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Content.Server.Silicons.Laws;
 
 public sealed partial class IonLawLocalizationSystem : EntitySystem
@@ -16,6 +18,17 @@ public sealed partial class IonLawLocalizationSystem : EntitySystem
             return;
         }
 
+        // Dumont changes start
+        AddIonFunctions(culture);
+
+        var english = new CultureInfo("en-US");
+        if (!culture.Equals(english))
+            AddIonFunctions(english);
+    }
+
+    private void AddIonFunctions(CultureInfo culture)
+    {
+        // Dumont end
         Loc.AddFunction(culture, "ION-NUMBER-BASE", _ => GetIonLawValue("ION-NUMBER-BASE"));
         Loc.AddFunction(culture, "ION-NUMBER-MOD", _ => GetIonLawValue("ION-NUMBER-MOD"));
         Loc.AddFunction(culture, "ION-ADJECTIVE", _ => GetIonLawValue("ION-ADJECTIVE"));

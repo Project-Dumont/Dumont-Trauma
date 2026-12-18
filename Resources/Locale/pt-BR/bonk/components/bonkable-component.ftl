@@ -1,0 +1,1 @@
+bonkable-success-message-user = Você bate a sua cabeça contra { THE($bonkable) }
