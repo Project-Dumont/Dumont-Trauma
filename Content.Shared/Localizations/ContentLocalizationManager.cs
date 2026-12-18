@@ -68,7 +68,7 @@ namespace Content.Shared.Localizations
             var cultureEn = new CultureInfo(FallbackCulture); // Dumont
             // Dumont changes start
             _loc.LoadCulture(cultureEn);
-            _loc.SetFallbackCluture(cultureEn);
+            _loc.SetFallbackCulture(cultureEn);
             // Dumont end
 
             // Dumont changes start
