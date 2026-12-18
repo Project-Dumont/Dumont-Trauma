@@ -234,7 +234,7 @@
   - 1.0
   - 1.0
   - 1.0
-  itemDrop: FloorTileItemPlastic - plastic tile items
+  itemDrop: FloorTileItemPlastic # Trauma - plastic tile items
   tileRipResistance: 80 # Goob
 
 - type: tile
@@ -446,7 +446,7 @@
   - 1.0
   footstepSounds:
     collection: FootstepTile
-  itemDrop: FloorTileItemPlasticWhite - plastic tile items
+  itemDrop: FloorTileItemPlasticWhite # Trauma - plastic tile items
   tileRipResistance: 80 # Goob
 
 - type: tile
@@ -639,7 +639,7 @@
   - 1.0
   footstepSounds:
     collection: FootstepTile
-  itemDrop: FloorTileItemPlasticDark - plastic tile items
+  itemDrop: FloorTileItemPlasticDark # Trauma - plastic tile items
   tileRipResistance: 50 # Goob
 
 - type: tile
