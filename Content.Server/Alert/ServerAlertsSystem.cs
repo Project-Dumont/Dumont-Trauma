@@ -16,5 +16,6 @@ internal sealed partial class ServerAlertsSystem : AlertsSystem
     {
         // TODO: Use sourcegen when clone-state bug fixed.
         args.State = new AlertComponentState(new(alerts.Comp.Alerts));
+        Log.Debug("Please remove this");
     }
 }
