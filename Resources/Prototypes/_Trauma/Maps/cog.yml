@@ -4,7 +4,7 @@
   id: Cog
   mapName: 'Cog'
   mapPath: /Maps/_Trauma/cog.yml
-  minPlayers: 40
+  minPlayers: 30 # Dumont - was 40
   stations:
     Cog:
       stationProto: StandardNanotrasenStation

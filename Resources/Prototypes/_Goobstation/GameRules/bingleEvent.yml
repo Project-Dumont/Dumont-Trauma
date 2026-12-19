@@ -9,6 +9,6 @@
     earliestStart: 50
     weight: 2
     duration: 50
-    minimumPlayers: 50
+    minimumPlayers: 35 # Dumont - was 50
   - type: RandomSpawnRule
     prototype: SpawnPointGhostBinglePrime

@@ -4,7 +4,7 @@
   id: Gate
   mapName: 'Gate Station'
   mapPath: /Maps/_Trauma/gate.yml
-  minPlayers: 55
+  minPlayers: 40 # Dumont - was 55
   stations:
     Gate:
       stationProto: StandardNanotrasenStation

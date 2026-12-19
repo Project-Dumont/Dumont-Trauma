@@ -4,7 +4,7 @@
   id: Leonid
   mapName: 'Leonid Station'
   mapPath: /Maps/_Trauma/leonid.yml
-  minPlayers: 50
+  minPlayers: 35 # Dumont - was 50
   stations:
     Leonid:
       stationProto: StandardNanotrasenStation

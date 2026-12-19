@@ -92,7 +92,7 @@
   - type: StationEvent
     weight: 1
     earliestStart: 45
-    minimumPlayers: 50
+    minimumPlayers: 35 # Dumont - was 50
     duration: null
     maxOccurrences: 1
   - type: BlobSpawnRule
@@ -159,7 +159,7 @@
     weight: 0.5
     duration: null
     earliestStart: 45
-    minimumPlayers: 50
+    minimumPlayers: 35 # Dumont - was 50
   - type: AntagSpawner
     prototype: MobHumanSingulothKnight
   - type: AntagSelection
@@ -289,7 +289,7 @@
   - type: StationEvent
     earliestStart: 35
     weight: 0.3
-    minimumPlayers: 50
+    minimumPlayers: 35 # Dumont - was 50
     duration: 1
   - type: AntagSpawner
     prototype: MobVoxRaider
